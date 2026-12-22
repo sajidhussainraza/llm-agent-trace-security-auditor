@@ -1,0 +1,7 @@
+{
+  "allowed_domains": ["cyberlegends.org"],
+  "max_tool_calls": 50,
+  "max_repeat_calls": 4,
+  "token_budget": 200000,
+  "require_approval_for_sensitive": true
+}

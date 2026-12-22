@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#07182e"/><stop offset="1" stop-color="#0d3a5c"/>
+</linearGradient></defs>
+<rect width="1280" height="640" fill="url(#g)"/>
+<rect width="1280" height="12" fill="#f5a623"/>
+<circle cx="1150" cy="120" r="230" fill="none" stroke="#f5a623" stroke-width="4" opacity="0.7"/>
+<circle cx="1150" cy="120" r="160" fill="none" stroke="#5a78a0" stroke-width="3" opacity="0.7"/>
+<rect x="70" y="80" width="80" height="8" fill="#f5a623"/>
+<text x="70" y="185" font-family="DejaVu Sans, Arial, sans-serif" font-size="62" font-weight="bold" fill="#ffffff">LLM Agent Trace</text>
+<text x="70" y="261" font-family="DejaVu Sans, Arial, sans-serif" font-size="62" font-weight="bold" fill="#ffffff">Security Auditor</text>
+<text x="70" y="330" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#f5c15c">Indirect injection, unapproved tool calls and</text>
+<text x="70" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#f5c15c">exfiltration, caught in the recorded trace.</text>
+<text x="70" y="565" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" fill="#c9d6e8">Sajid Hussain Raza  |  Cyber Legends  |  Dependency-free Python</text>
+</svg>
