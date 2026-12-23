@@ -74,6 +74,14 @@ python3 -m unittest discover -s tests -v
 
 Use this on traces from systems you own or are authorised to test. It analyses recordings only; it never contacts a model, a tool or a network.
 
+## Security practices
+
+- Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), by email to info@cyberlegends.org. Please do not open a public issue for a security report.
+- No secrets, API keys, tokens or credentials are committed to this repository. Use environment variables or a local secrets store for any credentials your own deployment needs.
+- Dependencies are kept minimal to reduce supply-chain risk.
+- Tests are run before a release is tagged.
+- Responsible use only: run this tool only against systems you own or have explicit written permission to test.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
