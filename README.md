@@ -34,7 +34,7 @@ Evidence is always redacted: secrets, emails and long base64 blobs never reach t
 
 ## Quick start
 
-No dependencies. Python 3.9 or newer.
+No dependencies. Python 3.10 or newer.
 
 ```bash
 python3 llm_agent_trace_security_auditor.py examples/sample-clean.jsonl
