@@ -405,6 +405,78 @@ def render_text(report: Report) -> str:
     return "\n".join(lines) + "\n"
 
 
+SARIF_LEVELS = {"critical": "error", "high": "error",
+                "medium": "warning", "low": "note"}
+SARIF_SECURITY_SEVERITY = {"critical": "9.0", "high": "7.0",
+                           "medium": "5.0", "low": "3.0"}
+
+
+def build_sarif(report: Report, artifact_uri: str = "stdin") -> dict[str, Any]:
+    """SARIF 2.1.0 log for GitHub code scanning / SARIF viewers.
+
+    Evidence is already redacted by audit(), so messages are safe to share.
+    """
+    rules: dict[str, dict[str, Any]] = {}
+    results = []
+    for f in report.findings:
+        if f.rule not in rules:
+            rules[f.rule] = {
+                "id": f.rule,
+                "name": f.rule,
+                "shortDescription": {"text": f.title},
+                "fullDescription": {"text": f.recommendation},
+                "help": {"text": f.recommendation},
+                "defaultConfiguration": {"level": SARIF_LEVELS[f.severity]},
+                "properties": {
+                    "security-severity": SARIF_SECURITY_SEVERITY[f.severity],
+                    "tags": ["security", f.owasp_llm, f.mitre_atlas],
+                },
+            }
+        message = f"{f.title}. Evidence: {f.evidence}"
+        location: dict[str, Any] = {
+            "physicalLocation": {"artifactLocation": {"uri": artifact_uri}}}
+        if isinstance(f.step, int) and not isinstance(f.step, bool) and f.step > 0:
+            location["physicalLocation"]["region"] = {"startLine": f.step}
+        fingerprint = hashlib.sha256(
+            f"{f.rule}|{artifact_uri}|{f.step}|{message}".encode()).hexdigest()
+        results.append({
+            "ruleId": f.rule,
+            "level": SARIF_LEVELS[f.severity],
+            "message": {"text": message},
+            "locations": [location],
+            "partialFingerprints": {"finding/v1": fingerprint},
+            "properties": {
+                "severity": f.severity, "step": f.step,
+                "owasp_llm": f.owasp_llm, "mitre_atlas": f.mitre_atlas,
+                "recommendation": f.recommendation,
+            },
+        })
+    return {
+        "version": "2.1.0",
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "runs": [{
+            "tool": {"driver": {
+                "name": "llm-agent-trace-security-auditor",
+                "version": __version__,
+                "informationUri": "https://github.com/sajidhussainraza/"
+                                  "llm-agent-trace-security-auditor",
+                "rules": list(rules.values()),
+            }},
+            "results": results,
+            "properties": {
+                "score": report.score, "grade": report.grade,
+                "verdict": report.verdict, "steps": report.steps,
+                "tool_calls": report.tool_calls,
+                "total_tokens": report.total_tokens,
+            },
+        }],
+    }
+
+
+def render_sarif(report: Report, artifact_uri: str = "stdin") -> str:
+    return json.dumps(build_sarif(report, artifact_uri), indent=2) + "\n"
+
+
 def render_csv(report: Report) -> str:
     buf = io.StringIO()
     writer = csv.writer(buf)
@@ -418,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Audit an LLM-agent execution trace for security failures.")
     parser.add_argument("trace", help="Path to a JSONL/JSON trace file, or - for stdin")
     parser.add_argument("--policy", help="Optional JSON policy file (see examples/policy.json)")
-    parser.add_argument("--format", choices=["text", "json", "csv"], default="text")
+    parser.add_argument("--format", choices=["text", "json", "csv", "sarif"], default="text")
     parser.add_argument("--fail-on", choices=["low", "medium", "high", "critical"], default=None,
                         help="Exit 2 when a finding at or above this severity exists")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -437,6 +509,8 @@ def main(argv: list[str] | None = None) -> int:
     report = audit(steps, policy)
     if args.format == "json":
         print(json.dumps(report.as_dict(), indent=2))
+    elif args.format == "sarif":
+        print(render_sarif(report, "stdin" if args.trace == "-" else args.trace), end="")
     elif args.format == "csv":
         print(render_csv(report), end="")
     else:
