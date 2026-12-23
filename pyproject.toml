@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-agent-trace-security-auditor"
+version = "1.0.0"
+description = "Audit an LLM-agent execution trace for prompt injection, unapproved tool calls and data leakage."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sajid Hussain Raza" }]
+dependencies = []
+
+[project.scripts]
+llm-agent-trace-security-auditor = "llm_agent_trace_security_auditor:main"
+
+[project.urls]
+Homepage = "https://github.com/sajidhussainraza/llm-agent-trace-security-auditor"
+
+[tool.setuptools]
+py-modules = ["llm_agent_trace_security_auditor"]
