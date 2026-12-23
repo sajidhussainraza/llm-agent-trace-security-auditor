@@ -43,6 +43,14 @@ python3 llm_agent_trace_security_auditor.py trace.jsonl --format csv --fail-on h
 
 Exit codes: `0` ran fine, `1` input error, `2` a finding met the `--fail-on` threshold (for CI gates).
 
+### SARIF output
+
+```bash
+python3 llm_agent_trace_security_auditor.py trace.jsonl --format sarif > results.sarif
+```
+
+Emits SARIF 2.1.0 for GitHub code scanning or any SARIF viewer. Severity maps to SARIF level as critical/high to `error`, medium to `warning`, low to `note`; evidence stays redacted and exit codes are unchanged.
+
 ## Trace format
 
 JSONL (one object per line) or a JSON array. All fields optional except `role` plus `content` or `tool_name`:
@@ -64,7 +72,7 @@ Starts at 100. Critical findings deduct 25, high 15, medium 8, low 3. Grades: A 
 python3 -m unittest discover -s tests -v
 ```
 
-29 tests cover trace parsing, every rule, redaction, scoring, CSV/JSON rendering and CLI exit codes.
+34 tests cover trace parsing, every rule, redaction, scoring, CSV/JSON rendering and CLI exit codes.
 
 ## Lab guide
 
