@@ -78,6 +78,11 @@ python3 -m unittest discover -s tests -v
 
 [docs/lab-guide.md](docs/lab-guide.md) walks through auditing the three sample traces and wiring the tool into a red-team pipeline.
 
+## Red-team methodology and lab case study
+
+- [docs/red-team-methodology.md](docs/red-team-methodology.md): the PyRIT-style workflow behind these tools (scope, trust boundaries, attack categories, scoring, fix and retest), using only lab targets and sample traces.
+- [docs/cyberlegends-lab-case-study.md](docs/cyberlegends-lab-case-study.md): a student lab case study auditing our own cyberlegends.org DNS and HTTP headers on 23 Dec 2026, including why a WAF challenge response must not be reported as homepage headers.
+
 ## Responsible use
 
 Use this on traces from systems you own or are authorised to test. It analyses recordings only; it never contacts a model, a tool or a network.
